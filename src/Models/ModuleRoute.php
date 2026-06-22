@@ -24,6 +24,7 @@ final class ModuleRoute extends ArrayModel
         'path' => 'string',
     ];
 
+    #[\Override]
     protected function sushiShouldCache(): bool
     {
         return false;

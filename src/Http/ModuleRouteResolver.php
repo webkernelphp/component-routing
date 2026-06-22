@@ -8,14 +8,14 @@ use Illuminate\Support\Arr;
 use Webkernel\Component\Config\Platform\PlatformConfigStore;
 use Webkernel\Component\Routing\Enums\HomeBindingMode;
 
-final class ModuleRouteResolver
+final readonly class ModuleRouteResolver
 {
     /** @var list<string> */
-    private const FIXED_PANEL_IDS = ['installer'];
+    private const array FIXED_PANEL_IDS = ['installer'];
 
     public function __construct(
-        private readonly ModuleRouteRegistry $registry,
-        private readonly PlatformConfigStore $store,
+        private ModuleRouteRegistry $registry,
+        private PlatformConfigStore $store,
     ) {}
 
     public function path(string $module, string $key): string
@@ -90,10 +90,6 @@ final class ModuleRouteResolver
             return HomeBindingMode::Assign;
         }
 
-        if ($mode === HomeBindingMode::Redirect->value) {
-            return HomeBindingMode::Redirect;
-        }
-
         return HomeBindingMode::Redirect;
     }
 
@@ -129,13 +125,7 @@ final class ModuleRouteResolver
 
     public function isPanelTarget(string $target): bool
     {
-        foreach (filament()->getPanels() as $panel) {
-            if ($panel->getId() === $target) {
-                return true;
-            }
-        }
-
-        return false;
+        return array_any(filament()->getPanels(), fn(\Filament\Panel $panel): bool => $panel->getId() === $target);
     }
 
     public function isAssignablePanelTarget(string $target): bool

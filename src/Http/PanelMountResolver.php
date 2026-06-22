@@ -6,10 +6,10 @@ namespace Webkernel\Component\Routing\Http;
 
 use Webkernel\Component\Routing\Enums\HomeBindingMode;
 
-final class PanelMountResolver
+final readonly class PanelMountResolver
 {
     public function __construct(
-        private readonly ModuleRouteResolver $resolver,
+        private ModuleRouteResolver $resolver,
     ) {}
 
     public function mountPath(string $panelId, string $default): string

@@ -7,7 +7,7 @@ namespace Webkernel\Component\Routing\Http;
 use Illuminate\Support\Arr;
 use Webkernel\Component\Config\Platform\PlatformConfigStore;
 
-final class RoutingMapLayout
+final readonly class RoutingMapLayout
 {
     private const int ROOT_X = 64;
 
@@ -44,7 +44,7 @@ final class RoutingMapLayout
     private const int ELBOW_SIZE = 22;
 
     public function __construct(
-        private readonly PlatformConfigStore $store,
+        private PlatformConfigStore $store,
     ) {}
 
     /**
@@ -61,10 +61,12 @@ final class RoutingMapLayout
         $positions = [];
 
         foreach ($nodes as $id => $position) {
-            if (! is_string($id) || ! is_array($position)) {
+            if (! is_string($id)) {
                 continue;
             }
-
+            if (! is_array($position)) {
+                continue;
+            }
             $x = $position['x'] ?? null;
             $y = $position['y'] ?? null;
 
@@ -165,7 +167,7 @@ final class RoutingMapLayout
      */
     public function elbowFor(array $hub, array $target): array
     {
-        $targetCenterY = (int) $target['y'] + (int) (self::NODE_HEIGHT / 2);
+        $targetCenterY = (int) $target['y'] + self::NODE_HEIGHT / 2;
 
         return [
             'x' => self::ELBOW_X,
@@ -235,10 +237,12 @@ final class RoutingMapLayout
         $pruned = [];
 
         foreach ($nodes as $id => $position) {
-            if (! is_string($id) || ! isset($allowed[$id])) {
+            if (! is_string($id)) {
                 continue;
             }
-
+            if (! isset($allowed[$id])) {
+                continue;
+            }
             if (! is_array($position)) {
                 continue;
             }

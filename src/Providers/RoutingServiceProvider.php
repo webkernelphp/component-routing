@@ -15,6 +15,7 @@ use Webkernel\Component\Routing\Sources\ModuleRouteRowSource;
 
 final class RoutingServiceProvider extends ServiceProvider
 {
+    #[\Override]
     public function register(): void
     {
         $this->app->singleton(ModuleRouteRegistry::class);
