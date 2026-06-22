@@ -1,0 +1,42 @@
+{
+    "$schema": "https://getcomposer.org/schema.json",
+    "name": "webkernel/component-routing",
+    "description": "Configurable module HTTP routes for Webkernel. Platform paths are persisted in platform.json and editable from the system panel.",
+    "version": "0.1.0",
+    "type": "webkernel-component",
+    "license": "EPL-2.0",
+    "require": {
+        "php": ">=8.4",
+        "laravel/framework": "*",
+        "webkernel/component-configuration": ">=0.1.0",
+        "webkernel/component-eloquent-extension": ">=0.1.0"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^11.0"
+    },
+    "autoload": {
+        "files": [
+            "load.component-routing.functions.php"
+        ],
+        "psr-4": {
+            "Webkernel\\Component\\Routing\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Webkernel\\Component\\Routing\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Webkernel\\Component\\Routing\\Providers\\RoutingServiceProvider"
+            ]
+        },
+        "webkernel": {
+            "package_repo": "git@github.com:webkernelphp/component-routing.git",
+            "prefix": "component-routing"
+        }
+    },
+    "minimum-stability": "stable"
+}
